@@ -2,6 +2,8 @@
 
 An AI cartoonist that illustrates your talk live, with marker drawings on a projected wall, while you speak. The drawings are made by Claude Code (Opus) from a local transcription of your voice.
 
+Project page (in Italian): [carlomartinucci.it/drawalong](https://carlomartinucci.it/drawalong)
+
 ![One drawing being drawn during a talk](examples/alien-mask.gif)
 
 The whole wall after a two-and-a-half-hour talk (151 drawings):
@@ -68,7 +70,7 @@ Idea and first use by Carlo Martinucci, at nAItive (H-FARM), 2 December 2026, fo
 
 ## In italiano
 
-drawalong disegna dal vivo, a pennarello, le idee di un talk mentre lo si tiene. Per installarlo basta chiedere al proprio agente di programmazione:
+drawalong disegna dal vivo, a pennarello, le idee di un talk mentre lo si tiene. Pagina del progetto: [carlomartinucci.it/drawalong](https://carlomartinucci.it/drawalong). Per installarlo basta chiedere al proprio agente di programmazione:
 
 ```
 Set up drawalong following https://github.com/carlomartinucci/drawalong/blob/main/SETUP.md
