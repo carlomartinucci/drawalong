@@ -1,0 +1,12 @@
+#!/bin/bash
+# Start drawalong: ./drawalong [--open] [--device NAME] [--file talk.wav] [--session NAME] [--resume [NAME]] [--port 4747]
+# If it crashes it resumes by itself (same session, same arguments). It stops on ctrl-C or with "End session" on the control page.
+cd "$(dirname "$0")"; export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+./tools/build-helper.sh || true
+case " $* " in *" --resume "*|*" --session "*) A=("$@");; *) A=("$@" --session "$(date +%Y-%m-%d-%H%M%S)");; esac
+trap '' HUP
+node app/server.js "${A[@]}"; c=$?
+while [ $c -ne 0 ] && [ $c -ne 2 ] && [ $c -ne 130 ]; do echo "crashed ($c): resuming"; sleep 1
+  B=(); for a in "${A[@]}"; do [ "$a" = --open ] || B+=("$a"); done
+  case " ${B[*]} " in *" --resume "*) node app/server.js "${B[@]}";; *) node app/server.js "${B[@]}" --resume;; esac; c=$?
+done

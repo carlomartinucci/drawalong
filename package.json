@@ -1,0 +1,12 @@
+{
+  "name": "drawalong",
+  "version": "0.1.0",
+  "description": "An AI that illustrates your talk live, with marker cartoons, while you speak. Drawn by Claude Code.",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "./drawalong --open",
+    "test": "node --test test/*.test.js"
+  }
+}

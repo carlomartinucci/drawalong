@@ -1,0 +1,5 @@
+#!/bin/bash
+# Microphone check, 2 minutes, without Claude: ./mic-check [part of the device name, e.g. AirPods or MacBook]
+cd "$(dirname "$0")"; export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+./tools/build-helper.sh || true
+exec node app/mic-check.js "$@"

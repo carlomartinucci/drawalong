@@ -1,0 +1,12 @@
+# your talk and everything recorded: never committed
+talk/
+sessions/
+run/
+bin/
+tmp/
+node_modules/
+*.wav
+*.pcm
+*.mp4
+.env
+.DS_Store

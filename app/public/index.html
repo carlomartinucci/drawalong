@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><title>drawalong</title><style>html,body{margin:0;height:100%;background:#faf5ea;overflow:hidden;cursor:none}canvas{width:100vw;height:100vh;display:block}#p{position:fixed;right:10px;bottom:10px;width:9px;height:9px;border-radius:50%;background:#1d1b19;opacity:.16}</style><canvas id=c></canvas><div id=p></div>
+<script src=ink.js></script><script src=view.js></script><script>
+const cv=document.getElementById('c'),dot=document.getElementById('p'),v=new View(cv);let off=null,dirty=true,last=0,es,beat=Date.now(),st={};
+const size=()=>{const r=devicePixelRatio;cv.width=innerWidth*r;cv.height=innerHeight*r;dirty=true};addEventListener('resize',size);size();
+function dotUp(){const err=Date.now()-beat>6000||st.error;dot.style.background=err?'#e8503a':st.paused||st.recoff?'#c9a227':'#1d1b19';dot.style.opacity=err||st.paused||st.recoff?.6:.16}
+function conn(){es=new EventSource('/events');
+es.addEventListener('init',m=>{const d=JSON.parse(m.data);v.reset();for(const e of d.events)v.add(e);off=performance.now()-d.now;dirty=true;beat=Date.now()});
+es.addEventListener('ev',m=>{v.add(JSON.parse(m.data));dirty=true});
+es.addEventListener('st',m=>{st=JSON.parse(m.data);beat=Date.now();const o=performance.now()-st.now;if(off===null||Math.abs(o-off)>400||o<off)off=o;dotUp()});
+es.onerror=()=>{es.close();dotUp();setTimeout(conn,1000)}}
+conn();setInterval(()=>{dotUp();if(Date.now()-beat>8000){es.close();beat=Date.now()-6500;conn()}},2000);
+(function f(){const t=performance.now()-(off||0);if(off!==null&&(dirty||v.active(last,t))){v.draw(t);dirty=false}last=t;requestAnimationFrame(f)})();
+const K={' ':'pause',r:'rec',z:'undo',d:'now',o:'pano',n:'page'};
+addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey)return;if(e.key==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});return}const a=K[e.key.toLowerCase()];if(a){e.preventDefault();fetch('/do/'+a,{method:'POST'})}});
+let wl;const lock=()=>navigator.wakeLock?.request('screen').then(x=>wl=x).catch(()=>{});lock();document.addEventListener('visibilitychange',()=>{if(!document.hidden){lock();dirty=true}});
+</script>
