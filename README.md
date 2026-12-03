@@ -12,7 +12,9 @@ The whole wall after a two-and-a-half-hour talk (151 drawings):
 
 drawalong is set up by your coding agent, which asks you a few questions, installs what is missing, prepares the drawings for your talk and rehearses it with you. Open your agent (Claude Code works best; Codex and others should work too) in an empty folder and say:
 
-> Set up drawalong following https://github.com/carlomartinucci/drawalong/blob/main/SETUP.md
+```
+Set up drawalong following https://github.com/carlomartinucci/drawalong/blob/main/SETUP.md
+```
 
 What happens next:
 
@@ -62,8 +64,14 @@ test/       npm test: no microphone and no Claude needed
 
 ## Credits
 
-Idea and first use by Carlo Martinucci, at nAItive (H-FARM), 2 December 2026, for a two-and-a-half-hour talk on AI. Code written with Claude. MIT licence.
+Idea and first use by Carlo Martinucci, at nAItive (H-FARM), 2 December 2026, for a two-and-a-half-hour talk on AI safety. Code written with Claude. MIT licence.
 
 ## In italiano
 
-drawalong disegna dal vivo, a pennarello, le idee di un talk mentre lo si tiene. Per installarlo basta chiedere al proprio agente di programmazione: «Set up drawalong following https://github.com/carlomartinucci/drawalong/blob/main/SETUP.md». L'agente fa le domande necessarie (anche in italiano: la lingua del talk si sceglie), prepara i disegni sulla scaletta e fa una prova. Serve un Mac e Claude Code con Opus.
+drawalong disegna dal vivo, a pennarello, le idee di un talk mentre lo si tiene. Per installarlo basta chiedere al proprio agente di programmazione:
+
+```
+Set up drawalong following https://github.com/carlomartinucci/drawalong/blob/main/SETUP.md
+```
+
+L'agente fa le domande necessarie (anche in italiano: la lingua del talk si sceglie), prepara i disegni sulla scaletta e fa una prova. Serve un Mac e Claude Code con Opus.
