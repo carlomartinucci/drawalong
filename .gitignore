@@ -1,9 +1,9 @@
 # your talk and everything recorded: never committed
-talk/
-sessions/
-run/
-bin/
-tmp/
+/talk/
+/sessions/
+/run/
+/bin/
+/tmp/
 node_modules/
 *.wav
 *.pcm

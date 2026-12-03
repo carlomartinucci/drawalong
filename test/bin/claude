@@ -1,0 +1,11 @@
+#!/usr/bin/env node
+// A fake `claude -p --input-format stream-json --output-format stream-json` for the tests: every turn draws a circle with a dot.
+let n = 0, buf = '';
+const out = o => process.stdout.write(JSON.stringify(o) + '\n');
+process.stdin.on('data', d => { buf += d; let i; while ((i = buf.indexOf('\n')) >= 0) { const l = buf.slice(0, i); buf = buf.slice(i + 1); if (l.trim()) turn(JSON.parse(l)); } });
+function turn(m) {
+  n++; const text = [`{"draw":"fake circle ${n}"}`, '{"d":"M120 150 a80 80 0 1 0 160 0 a80 80 0 1 0 -160 0"}', '{"d":"M195 145 v10 M215 145 v10","c":"a"}', '{"txt":"?","x":300,"y":80,"size":60}', `{"end":"fake turn ${n}"}`].join('\n') + '\n';
+  out({ type: 'stream_event', event: { type: 'message_start' } });
+  setTimeout(() => { for (const part of text.match(/[\s\S]{1,40}/g)) out({ type: 'stream_event', event: { type: 'content_block_delta', delta: { type: 'text_delta', text: part } } });
+    out({ type: 'result', is_error: false, usage: { input_tokens: 10, output_tokens: 50, cache_read_input_tokens: 1000, cache_creation_input_tokens: 0 }, total_cost_usd: 0.001 * n }); }, 300);
+}
