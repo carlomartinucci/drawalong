@@ -55,7 +55,7 @@ If the user only has slides or a text, make the outline yourself, show it, and a
 Drawing from scratch live takes Opus 5-8 seconds and one drawing in four or five comes out weak. Ready-made elements, drawn calmly in advance and checked by you, are what makes the wall look good.
 
 1. Preview the requests: `node tools/repertoire.js --dry`.
-2. Generate: `node tools/repertoire.js` (default 2 variants per `draw:` line, plus 6 general props, plus the cast if custom). It calls `claude -p` with Opus, three sections at a time; count about a minute per section and a few cents of subscription usage each. Tell the user before starting.
+2. Generate: `node tools/repertoire.js` (default 2 variants per `draw:` line, plus 6 general props, plus the cast if custom). It calls `claude -p` with Opus, three sections at a time; count 1-4 minutes per section (measured: 4 sections and the props in under 5 minutes). Tell the user before starting.
 3. Validate: `node tools/finalize.js` (writes `talk/assets/*.json`, prints invalid ones).
 4. **Look at every element yourself**: `node tools/gallery.js talk/gallery.png`, then open/read the PNG (it can be tall: read it in parts if your tool needs it). Reject the ugly, unreadable, wrong or off-topic ones by adding their ids to `talk/gen/rejected.txt` and run `finalize.js` again. Typical defects: limbs detached from bodies, objects floating, lines crossing faces, tiny details, letters or words, a scene that does not say the idea. Be strict: 15 good elements are better than 40 mediocre ones. Regenerate a weak section with `node tools/repertoire.js --only <section-slug>` (the slug is the raw file name in `talk/gen/raw/`).
 5. Show the user the gallery: `open talk/gallery.html`. Ask if any drawing must go.

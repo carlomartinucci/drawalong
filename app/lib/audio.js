@@ -117,6 +117,6 @@ class Audio {
     this.kind = 'file'; this.stopped = false; const r = spawnSync('ffmpeg', ['-v', 'error', '-ss', String(from), '-i', f, '-ac', '1', '-ar', String(RATE), '-f', 's16le', 'pipe:1'], { maxBuffer: 1e9 }); const B = r.stdout; this.open('file ' + path.basename(f)); const t0 = this.now(); let o = 0;
     const iv = this.iv = setInterval(() => { const due = Math.min(B.length, Math.floor((this.now() - t0) * 32 / 960) * 960); if (due > o) { this.data(B.subarray(o, due)); o = due; } if (o >= B.length - 960) { clearInterval(iv); this.vad.flush(); this.log('end of audio file'); this.onEnd && this.onEnd(); } }, 50);
   }
-  stop() { this.stopped = true; this.gen = (this.gen || 0) + 1; clearInterval(this.iv); clearInterval(this.wd); this.vad.flush(); const p = this.p; this.p = null; if (this.fd != null) { try { fs.closeSync(this.fd); } catch {} this.fd = null; } if (p) { p.kill('SIGTERM'); setTimeout(() => p.kill('SIGKILL'), 800); } }
+  stop() { this.stopped = true; this.gen = (this.gen || 0) + 1; clearInterval(this.iv); clearInterval(this.wd); this.vad.flush(); const p = this.p; this.p = null; if (this.fd != null) { try { fs.closeSync(this.fd); } catch {} this.fd = null; } if (p) { p.kill('SIGTERM'); setTimeout(() => p.kill('SIGKILL'), 800); process.once('exit', () => { try { p.kill('SIGKILL'); } catch {} }); } } // ffmpeg can ignore SIGTERM while avfoundation is open
 }
 module.exports = { Audio, devices, pick, backendName, HELPER };
